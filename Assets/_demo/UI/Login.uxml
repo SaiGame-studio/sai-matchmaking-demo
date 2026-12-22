@@ -1,0 +1,35 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+  <ui:Style src="Demo.uss" />
+  <ui:Style src="Login.uss" />
+  <ui:VisualElement name="screen" class="screen login">
+    <ui:VisualElement class="login-card">
+      <ui:Label text="Matchmaking test" class="login-title" />
+      <ui:Label name="server" class="login-server" />
+      <ui:VisualElement name="controls">
+        <ui:VisualElement name="signInPanel">
+          <ui:TextField name="username" label="Username" />
+          <ui:TextField name="password" label="Password" password="true" />
+          <ui:Button name="signIn" text="Sign in" class="btn btn-wide btn-primary" />
+          <ui:Button name="google" text="Sign in with Google" class="btn btn-wide login-google" />
+          <ui:Button name="resume" text="Continue the saved session" class="btn btn-wide hidden" />
+          <ui:VisualElement class="login-divider" />
+          <ui:Button name="showRegister" text="Create an account" class="btn btn-wide" />
+        </ui:VisualElement>
+        <ui:VisualElement name="registerPanel" class="hidden">
+          <ui:TextField name="email" label="Email" />
+          <ui:TextField name="newUsername" label="Username" />
+          <ui:TextField name="newPassword" label="Password" password="true" />
+          <ui:Button name="register" text="Create account" class="btn btn-wide btn-primary" />
+          <ui:Button name="backFromRegister" text="Back" class="btn btn-wide" />
+        </ui:VisualElement>
+        <ui:VisualElement name="twoFactorPanel" class="hidden">
+          <ui:TextField name="code" label="2FA code" />
+          <ui:Button name="verify" text="Verify" class="btn btn-wide btn-primary" />
+          <ui:Button name="backFromCode" text="Back" class="btn btn-wide" />
+        </ui:VisualElement>
+      </ui:VisualElement>
+      <ui:Button name="googleCancel" text="Cancel Google sign-in" class="btn btn-wide hidden" />
+      <ui:Label name="status" class="login-status" />
+    </ui:VisualElement>
+  </ui:VisualElement>
+</ui:UXML>

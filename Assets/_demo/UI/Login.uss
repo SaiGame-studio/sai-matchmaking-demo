@@ -1,0 +1,9 @@
+.login { align-items: center; justify-content: center; }
+.login-card { width: 440px; padding: 32px; background-color: var(--panel); border-radius: 12px; }
+.login-title { font-size: 28px; -unity-font-definition: url("project://database/Assets/_demo/UI/Fonts/BeVietnamPro-SemiBold%20SDF.asset"); margin-bottom: 6px; }
+.login-server { color: var(--muted); white-space: normal; font-size: 13px; margin-bottom: 22px; }
+.login-status { white-space: normal; min-height: 40px; margin-top: 10px; color: var(--muted); }
+.login-card TextField { margin: 0 0 12px 0; }
+.login-divider { height: 1px; background-color: var(--line); margin: 8px 0 18px 0; }
+.login-google { background-color: #ffffff; border-color: #ffffff; color: #1f2329; }
+.login-google:hover { background-color: #e6eaf0; }

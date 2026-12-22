@@ -1,0 +1,41 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+  <ui:Style src="Demo.uss" />
+  <ui:Style src="Match.uss" />
+  <ui:VisualElement name="screen" class="match-screen" picking-mode="Ignore">
+    <ui:VisualElement name="world" class="world" picking-mode="Ignore" />
+    <ui:VisualElement class="match-header" picking-mode="Ignore">
+      <ui:Label name="header" class="match-header-text" picking-mode="Ignore" />
+      <ui:Label name="hint" text="Click a player to hit for 25 HP. Last one standing wins." class="match-hint" picking-mode="Ignore" />
+    </ui:VisualElement>
+    <ui:VisualElement class="match-left" picking-mode="Ignore">
+      <ui:VisualElement class="card match-panel">
+        <ui:Label text="Players" class="card-title" />
+        <ui:VisualElement name="seatList" />
+      </ui:VisualElement>
+      <ui:VisualElement class="card match-panel">
+        <ui:Label text="Test controls" class="card-title" />
+        <ui:Toggle name="botsAttack" text="Bots attack" />
+        <ui:Toggle name="autoFinish" text="Vote to finish when someone wins" />
+        <ui:VisualElement class="row wrap-row">
+          <ui:Button name="finish" text="Vote finish" class="btn btn-small" />
+          <ui:Button name="connection" text="Simulate disconnect" class="btn btn-small" />
+          <ui:Button name="lobby" text="Lobby, keep seat" class="btn btn-small" />
+          <ui:Button name="leave" text="Leave match" class="btn btn-small btn-danger" />
+        </ui:VisualElement>
+        <ui:Label text="Send a match event" class="sub-title" />
+        <ui:TextField name="eventType" label="Type" value="kill" />
+        <ui:TextField name="eventContent" label="Content" value="A kill B" />
+        <ui:Button name="sendEvent" text="Send event" class="btn btn-small" />
+      </ui:VisualElement>
+    </ui:VisualElement>
+    <ui:VisualElement class="card match-panel match-right">
+      <ui:Label text="Log" class="card-title" />
+      <ui:ScrollView name="log" class="grow" />
+    </ui:VisualElement>
+    <ui:VisualElement name="resultPanel" class="result match-panel hidden">
+      <ui:Label name="resultTitle" class="result-title" />
+      <ui:Label name="resultText" class="result-text" />
+      <ui:Button name="resultLobby" text="Back to lobby" class="btn btn-primary" />
+    </ui:VisualElement>
+  </ui:VisualElement>
+</ui:UXML>

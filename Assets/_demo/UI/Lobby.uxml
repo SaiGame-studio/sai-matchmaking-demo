@@ -1,0 +1,152 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+  <ui:Style src="Demo.uss" />
+  <ui:Style src="Lobby.uss" />
+  <ui:VisualElement name="screen" class="screen">
+    <ui:VisualElement class="header">
+      <ui:Label text="Matchmaking lobby" class="header-title" />
+      <ui:Label name="player" class="strong" />
+      <ui:Label name="profile" class="muted" />
+      <ui:Button name="copyProfile" text="Copy ID" class="btn btn-small" />
+      <ui:Label name="server" class="muted grow" />
+      <ui:Label name="syncAge" />
+      <ui:Button name="autoSync" text="Stop sync" class="btn btn-small" />
+      <ui:Button name="syncOnce" text="Sync once" class="btn btn-small" />
+      <ui:Button name="signOut" text="Sign out" class="btn btn-small btn-danger" />
+    </ui:VisualElement>
+    <ui:VisualElement class="columns">
+      <ui:ScrollView class="column-left">
+        <ui:VisualElement class="card">
+          <ui:Label text="Current state" class="card-title" />
+          <ui:VisualElement class="row"><ui:Label text="State" class="key" /><ui:Label name="stateValue" class="strong" /></ui:VisualElement>
+          <ui:VisualElement class="row"><ui:Label text="Version" class="key" /><ui:Label name="versionValue" /></ui:VisualElement>
+          <ui:VisualElement class="row"><ui:Label text="Party" class="key" /><ui:Label name="partyValue" /></ui:VisualElement>
+          <ui:VisualElement class="row"><ui:Label text="Ticket" class="key" /><ui:Label name="ticketValue" /></ui:VisualElement>
+          <ui:VisualElement class="row"><ui:Label text="Match" class="key" /><ui:Label name="matchValue" /></ui:VisualElement>
+          <ui:VisualElement class="row"><ui:Label text="Seat / team" class="key" /><ui:Label name="seatValue" /></ui:VisualElement>
+          <ui:Label name="syncStatus" class="muted wrap" />
+        </ui:VisualElement>
+        <ui:VisualElement class="card">
+          <ui:Label text="Match" class="card-title" />
+          <ui:Toggle name="autoEnter" text="Open the match scene when a match starts" />
+          <ui:VisualElement class="row wrap-row">
+            <ui:Button name="enterMatch" text="Enter match" class="btn btn-primary" />
+            <ui:Button name="finishMatch" text="Vote finish" class="btn" />
+            <ui:Button name="leaveMatch" text="Leave match" class="btn btn-danger" />
+          </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement class="card">
+          <ui:Label text="My player code" class="card-title" />
+          <ui:Label name="playerCode" text="-" class="code" />
+          <ui:VisualElement class="row">
+            <ui:Button name="getPlayerCode" text="Get" class="btn btn-small" />
+            <ui:Button name="rotatePlayerCode" text="Rotate" class="btn btn-small" />
+            <ui:Button name="copyPlayerCode" text="Copy" class="btn btn-small" />
+          </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement class="card">
+          <ui:Label text="Invites to me" class="card-title" />
+          <ui:VisualElement name="inviteList" />
+        </ui:VisualElement>
+      </ui:ScrollView>
+      <ui:ScrollView class="column-middle">
+        <ui:VisualElement class="card">
+          <ui:VisualElement class="row">
+            <ui:Label text="Mode" class="card-title grow" />
+            <ui:Button name="loadModes" text="Load modes" class="btn btn-small" />
+          </ui:VisualElement>
+          <ui:VisualElement name="modeList" class="row wrap-row" />
+          <ui:TextField name="modeKey" label="Mode key" />
+          <ui:Label name="modeInfo" class="mode-info" />
+        </ui:VisualElement>
+        <ui:VisualElement class="card">
+          <ui:VisualElement class="tabs">
+            <ui:Button name="tabPool" text="Pool" class="tab" />
+            <ui:Button name="tabRoom" text="Room" class="tab" />
+          </ui:VisualElement>
+          <ui:VisualElement name="poolPanel">
+            <ui:VisualElement class="row">
+              <ui:TextField name="region" label="Region" class="grow" />
+              <ui:TextField name="buildGroup" label="Build group" class="grow" />
+            </ui:VisualElement>
+            <ui:VisualElement class="row wrap-row">
+              <ui:Button name="quickPlay" text="Quick play (solo)" class="btn btn-primary" />
+              <ui:Button name="createParty" text="Create party" class="btn" />
+              <ui:Button name="queue" text="Queue party in pool" class="btn" />
+              <ui:Button name="cancelSearch" text="Leave pool" class="btn btn-danger" />
+            </ui:VisualElement>
+          </ui:VisualElement>
+          <ui:VisualElement name="roomPanel">
+            <ui:VisualElement class="row wrap-row">
+              <ui:Button name="createRoom" text="Create room" class="btn btn-primary" />
+              <ui:Button name="startRoom" text="Start match" class="btn btn-primary" />
+              <ui:Button name="privacy" text="Make private" class="btn" />
+              <ui:Button name="listRooms" text="List rooms" class="btn" />
+            </ui:VisualElement>
+            <ui:Label name="roomStatus" text="Press List rooms to see open rooms." class="muted wrap" />
+            <ui:VisualElement name="roomList" />
+          </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement class="card">
+          <ui:Label name="partyTitle" text="Members" class="card-title" />
+          <ui:VisualElement name="memberList" />
+          <ui:VisualElement class="row wrap-row">
+            <ui:Button name="ready" text="Ready" class="btn btn-primary" />
+            <ui:Button name="unready" text="Unready" class="btn" />
+            <ui:Button name="leaveParty" text="Leave party or room" class="btn btn-danger" />
+          </ui:VisualElement>
+          <ui:VisualElement class="row">
+            <ui:Label text="Invite code" class="key" />
+            <ui:Label name="inviteCode" text="-" class="code" />
+            <ui:Button name="rotateCode" text="Rotate" class="btn btn-small" />
+            <ui:Button name="copyCode" text="Copy" class="btn btn-small" />
+          </ui:VisualElement>
+          <ui:VisualElement class="row">
+            <ui:TextField name="partyCode" label="Join by code" class="grow" />
+            <ui:Button name="joinCode" text="Join" class="btn" />
+          </ui:VisualElement>
+          <ui:VisualElement class="row">
+            <ui:TextField name="memberCode" label="Player code" class="grow" />
+            <ui:Button name="addMember" text="Invite" class="btn" />
+          </ui:VisualElement>
+        </ui:VisualElement>
+      </ui:ScrollView>
+      <ui:VisualElement class="column-right">
+        <ui:VisualElement class="tabs">
+          <ui:Button name="tabLog" text="Log" class="tab" />
+          <ui:Button name="tabBots" text="Bots" class="tab" />
+          <ui:Button name="tabTests" text="Automatic tests" class="tab" />
+        </ui:VisualElement>
+        <ui:VisualElement name="logPanel" class="panel-fill">
+          <ui:VisualElement class="row"><ui:Button name="clearLog" text="Clear" class="btn btn-small" /></ui:VisualElement>
+          <ui:ScrollView name="log" class="fill" />
+        </ui:VisualElement>
+        <ui:VisualElement name="botPanel" class="panel-fill">
+          <ui:TextField name="botName" label="Username" />
+          <ui:TextField name="botPassword" label="Password" password="true" />
+          <ui:VisualElement class="row wrap-row">
+            <ui:Button name="addBot" text="Add bot" class="btn btn-primary" />
+            <ui:Button name="addSavedBots" text="Add saved test bots" class="btn" />
+          </ui:VisualElement>
+          <ui:Label text="All bots" class="sub-title" />
+          <ui:VisualElement class="row wrap-row">
+            <ui:Button name="botsJoinRoom" text="Join my room" class="btn btn-small" />
+            <ui:Button name="botsJoinCode" text="Join by my code" class="btn btn-small" />
+            <ui:Button name="botsInvite" text="Invite to my party" class="btn btn-small" />
+            <ui:Button name="botsQuickPlay" text="Quick play" class="btn btn-small" />
+          </ui:VisualElement>
+          <ui:ScrollView name="botList" class="fill" />
+        </ui:VisualElement>
+        <ui:VisualElement name="testPanel" class="panel-fill">
+          <ui:Label text="Tests the selected mode. Leave any party, pool or match first." class="muted wrap" />
+          <ui:VisualElement class="row wrap-row">
+            <ui:Button name="runSolo" text="Run solo tests" class="btn btn-primary" />
+            <ui:Button name="runBots" text="Run tests with bots" class="btn btn-primary" />
+            <ui:Button name="stopTests" text="Stop" class="btn btn-danger" />
+          </ui:VisualElement>
+          <ui:Label name="testStatus" class="strong wrap" />
+          <ui:ScrollView name="testList" class="fill" />
+        </ui:VisualElement>
+      </ui:VisualElement>
+    </ui:VisualElement>
+  </ui:VisualElement>
+</ui:UXML>
