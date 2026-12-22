@@ -1,0 +1,1416 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &1140245312651088915
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2472494069148112707}
+  - component: {fileID: 1488241406118161127}
+  m_Layer: 0
+  m_Name: AdsManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2472494069148112707
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1140245312651088915}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8277413932139228352}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1488241406118161127
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1140245312651088915}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9dedc7a3ce4754b469a3fb1553e482b2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SaiGame.LevelPlaySample.AdsManager
+  androidAppKey: 29c238d75
+  iosAppKey: 
+  ads:
+  - {fileID: 0}
+  adsHolder: {fileID: 0}
+--- !u!1 &1694213750892974901
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7391328292783992900}
+  - component: {fileID: 3731728121393147189}
+  - component: {fileID: 6042824057077549273}
+  m_Layer: 0
+  m_Name: LuaScript
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7391328292783992900
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1694213750892974901}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8277413932139228352}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &3731728121393147189
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1694213750892974901}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 52c6cde7e9904265a0230f8bb0cc8266, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SaiGame.Services.LuaScriptManager
+  battleStartScriptName: battle_start
+  customScriptName: 
+  battleEndScriptName: battle_end
+  scriptFiles: []
+--- !u!114 &6042824057077549273
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1694213750892974901}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 84e31827687c4888bb54f9b4662a9f93, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SaiGame.Services.LuaScriptRunner
+  scriptName: 
+  requestBody: "{\n    \"payload\": {\n\n    }\n}"
+  jsonResponse: 
+--- !u!1 &4183418562372921608
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8799651983827393506}
+  - component: {fileID: 1889377524138711999}
+  - component: {fileID: 6947051347779968379}
+  m_Layer: 0
+  m_Name: Entity
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8799651983827393506
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4183418562372921608}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8277413932139228352}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1889377524138711999
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4183418562372921608}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 49ed27b66dfc5f146a5b1c1d0eebd323, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SaiGame.Services.EntityDefinitionWriter
+  testInput:
+    entity_key: 
+    entity_type: 
+    name: 
+    description: 
+    icon_url: 
+    rarity: 
+    stats: 
+    abilities: 
+    metadata: 
+    is_active: 1
+  testEntityDefUuid: 
+--- !u!114 &6947051347779968379
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4183418562372921608}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8a04622018958bb4bafc2252625f263b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SaiGame.Services.EntityPoolWriter
+  testInput:
+    pool_key: 
+    name: 
+    description: 
+    metadata: 
+    is_active: 1
+  testPoolUuid: 
+--- !u!1 &4330135680898373133
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3667272808700333575}
+  - component: {fileID: 1733594213501630859}
+  - component: {fileID: 4308186167237759036}
+  - component: {fileID: 1892399005449690324}
+  - component: {fileID: 2399963655362431771}
+  - component: {fileID: 5323172006139148077}
+  - component: {fileID: 6222148836628058343}
+  m_Layer: 0
+  m_Name: Quest
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3667272808700333575
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4330135680898373133}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8277413932139228352}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1733594213501630859
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4330135680898373133}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a39f709729bc4224ea2b8b948b695f77, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SaiGame.Services.QuestProgressor
+  questSourceType: 0
+  lastStartedQuest:
+    id: 
+    studio_id: 
+    game_id: 
+    user_id: 
+    quest_definition_id: 
+    status: 
+    version: 0
+    created_at: 
+    updated_at: 
+  lastCheckedQuest:
+    progress:
+      id: 
+      studio_id: 
+      game_id: 
+      user_id: 
+      quest_definition_id: 
+      progress_data_json: 
+      status: 
+      completed_at: 
+      claimed_at: 
+      reset_at: 
+      version: 0
+      created_at: 
+      updated_at: 
+    quest_definition:
+      id: 
+      studio_id: 
+      game_id: 
+      code_name: 
+      name: 
+      description: 
+      quest_type: 
+      conditions:
+        operator_type: 
+        clauses: []
+      rewards: []
+      is_active: 0
+      is_hidden: 0
+      sort_order: 0
+      created_at: 
+      updated_at: 
+    status: 
+  lastClaimedQuest:
+    id: 
+    studio_id: 
+    game_id: 
+    user_id: 
+    quest_definition_id: 
+    progress_id: 
+    idempotency_key: 
+    rewards_granted: []
+    claimed_at: 
+--- !u!114 &4308186167237759036
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4330135680898373133}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 36ec70f365f23d14d8b1ec6507fddf4b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SaiGame.Services.ChainQuest
+  autoLoadOnLogin: 0
+  currentChainResponse:
+    chains: []
+    limit: 0
+    offset: 0
+    total: 0
+  chainLimit: 50
+  chainOffset: 0
+  chainId: 
+--- !u!114 &1892399005449690324
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4330135680898373133}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e68b60ef6fe0a04d894b74183e60aaa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SaiGame.Services.DailyQuest
+  autoLoadOnLogin: 0
+  dqPoolId: 
+  daysAhead: 7
+  currentAssignAheadResponse:
+    pool_id: 
+    days_ahead: 0
+    start_date: 
+    end_date: 
+    days: []
+  currentTodayQuestResponse:
+    pool:
+      id: 
+      studio_id: 
+      game_id: 
+      pool_key: 
+      display_name: 
+      description: 
+      slots_per_day: 0
+      reset_hour_utc: 0
+      assignment_strategy: 
+      is_active: 0
+      created_at: 
+      updated_at: 
+    entries: []
+    streak:
+      id: 
+      studio_id: 
+      game_id: 
+      user_id: 
+      pool_id: 
+      current_streak: 0
+      longest_streak: 0
+      total_completions: 0
+      version: 0
+      created_at: 
+      updated_at: 
+    assigned_date: 
+  currentPoolsResponse:
+    pools: []
+    limit: 0
+    offset: 0
+    total: 0
+--- !u!114 &2399963655362431771
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4330135680898373133}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c63fb5eb6a0f8014191c7f501bc3bc33, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SaiGame.Services.QuestHistory
+  claimsLimit: 50
+  claimsProgressId: 
+  claimsAfter: 
+  currentClaimsResponse:
+    claims: []
+    limit: 0
+    has_more: 0
+    next_after: 
+  currentQuestStatusResponse:
+    progress:
+      id: 
+      studio_id: 
+      game_id: 
+      user_id: 
+      quest_definition_id: 
+      status: 
+      completed_at: 
+      claimed_at: 
+      version: 0
+      created_at: 
+      updated_at: 
+    quest_definition:
+      id: 
+      studio_id: 
+      game_id: 
+      code_name: 
+      name: 
+      description: 
+      quest_type: 
+      conditions:
+        operator_type: 
+        clauses: []
+      rewards: []
+      is_active: 0
+      is_hidden: 0
+      sort_order: 0
+      created_at: 
+      updated_at: 
+    status: 
+--- !u!114 &5323172006139148077
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4330135680898373133}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7c7f5c3d6d6f4e6b9f9a1a4d2c3e5b71, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SaiGame.Services.DailyTimeframe
+  poolKey: 
+  timeframePreset: 0
+  startDate: 2026-11-23
+  endDate: 2026-11-29
+  currentResponse:
+    pool_id: 
+    days_ahead: 0
+    start_date: 
+    end_date: 
+    days: []
+  currentPoolsResponse:
+    pools: []
+    limit: 0
+    offset: 0
+    total: 0
+--- !u!114 &6222148836628058343
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4330135680898373133}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 00f4d3d87f7b4f3d8b129c87143ccd66, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SaiGame.Services.BattlePass
+  currentBattlePassResponse:
+    pools: []
+    limit: 0
+    offset: 0
+    total: 0
+  battlePassLimit: 50
+  battlePassOffset: 0
+--- !u!1 &5318073927917700422
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 750887673584618928}
+  - component: {fileID: 7399820738238440333}
+  - component: {fileID: 8153881721212893719}
+  - component: {fileID: 4042283287993455742}
+  - component: {fileID: 2893519870010327973}
+  - component: {fileID: 8359460651495667961}
+  - component: {fileID: 9128749862781184251}
+  - component: {fileID: 770429900078848718}
+  - component: {fileID: 7695481116977442798}
+  - component: {fileID: 3712696907917878105}
+  - component: {fileID: 6379628580400705291}
+  - component: {fileID: 6807877424875840272}
+  - component: {fileID: 7353435024058604980}
+  - component: {fileID: 8395767071459126564}
+  - component: {fileID: 8601982102408770267}
+  - component: {fileID: 7202660670294962740}
+  m_Layer: 0
+  m_Name: Item
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &750887673584618928
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5318073927917700422}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8277413932139228352}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7399820738238440333
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5318073927917700422}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ce67d82f3c0b926408f098106fda71db, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SaiGame.Services.Shop
+  autoLoadOnLogin: 0
+  autoRefreshAfterPurchase: 0
+  currentShopResponse:
+    shops: []
+    limit: 0
+    offset: 0
+    total: 0
+  shopLimit: 20
+  shopOffset: 0
+  currentShopItemsResponse:
+    items: []
+    item_count: 0
+    shop_id: 
+  lastLoadedShopId: 
+  currentSGemWallet:
+    id: 
+    user_id: 
+    balance: 0
+    total_bought: 0
+    total_spent: 0
+    created_at: 
+    updated_at: 
+--- !u!114 &8153881721212893719
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5318073927917700422}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 27b40b3f397144a45a96173283e22f3c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SaiGame.Services.PlayerItem
+  currentInventory:
+    items: []
+    limit: 0
+    offset: 0
+    total: 0
+  itemLimit: 50
+  itemOffset: 0
+  categoryFilter: 
+--- !u!114 &4042283287993455742
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5318073927917700422}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6db983f2c2c1aa41811cf2f9bb125c9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SaiGame.Services.PlayerContainer
+  autoLoadOnLogin: 0
+  currentContainers:
+    containers: []
+    has_more: 0
+    limit: 0
+    offset: 0
+  containerLimit: 50
+  containerOffset: 0
+--- !u!114 &2893519870010327973
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5318073927917700422}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a2dd93f7e8951b74dbef0ac5a3a78033, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SaiGame.Services.EquipmentSlot
+  autoGetSlots: 0
+  autoGetEquipped: 0
+  currentSlots:
+    slots: []
+    total: 0
+  currentEquipped:
+    equipped: []
+--- !u!114 &8359460651495667961
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5318073927917700422}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bcbee3008849b86478e24bfd11ceb552, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SaiGame.Services.ItemGenerator
+  autoLoadOnLogin: 0
+  currentGenerators:
+    generators: []
+--- !u!114 &9128749862781184251
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5318073927917700422}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 29a87983e55107345b16dd8a48151c8e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SaiGame.Services.ItemTag
+  autoLoadOnLogin: 0
+  currentTags:
+    limit: 0
+    offset: 0
+    tags: []
+    total: 0
+  tagLimit: 50
+  tagOffset: 0
+--- !u!114 &770429900078848718
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5318073927917700422}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7de018e797516c74c91f20dc9ccd0047, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SaiGame.Services.ItemPreset
+  autoLoadOnLogin: 0
+  currentPresets:
+    containers: []
+  createMode: 0
+  codeName: 
+  definitionId: 
+  presetName: 
+--- !u!114 &7695481116977442798
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5318073927917700422}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a5f35307d642124fb8589881a3e2f35, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SaiGame.Services.ItemAddDeduct
+  playerItem: {fileID: 8153881721212893719}
+  playerContainer: {fileID: 4042283287993455742}
+  itemDefinitionId: 
+  containerId: 
+  quantity: 1
+--- !u!114 &3712696907917878105
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5318073927917700422}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a4ef981143f99834ea48393d1367f838, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SaiGame.Services.ItemCrafting
+  autoLoadOnLogin: 0
+  currentHistory:
+    page: 0
+    page_size: 0
+    total: 0
+    transactions: []
+  historyPage: 1
+  historyPageSize: 20
+--- !u!114 &6379628580400705291
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5318073927917700422}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 080d13a2dcabfcb4faf996c5058de245, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SaiGame.Services.ItemMove
+  playerItem: {fileID: 8153881721212893719}
+  playerContainer: {fileID: 4042283287993455742}
+  itemId: 
+  targetContainerId: 
+  quantity: 1
+  gridX: 0
+  gridY: 0
+--- !u!114 &6807877424875840272
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5318073927917700422}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9fb16424f332d864cace82e69820cfbb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SaiGame.Services.ItemSwap
+  playerItem: {fileID: 8153881721212893719}
+  playerContainer: {fileID: 4042283287993455742}
+  itemAId: 
+  itemBId: 
+--- !u!114 &7353435024058604980
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5318073927917700422}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e1c1c04777c34a9c8b310a20e44fc6ba, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SaiGame.Services.ItemDefinitions
+  fetchItemId: 
+  fetchItemCode: 
+--- !u!114 &8395767071459126564
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5318073927917700422}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fbeff27a4370815489af958a07279ac4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SaiGame.Services.GachaPack
+  gachaPackId: 
+  gachaPackCode: 
+  containerId: 
+  lastResponse:
+    is_duplicate: 0
+    items_granted: []
+    mailbox_message_id: 
+    transaction_id: 
+--- !u!114 &8601982102408770267
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5318073927917700422}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4b4dca9150922384e8c159d93b29e396, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SaiGame.Services.GiftCodeRedeemer
+  defaultGiftCode: 
+  lastResponse:
+    total_items_granted: 0
+    results: []
+--- !u!114 &7202660670294962740
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5318073927917700422}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5e465a098c217cd47a68df89c5591ed3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SaiGame.Services.ItemDefinitionWriter
+  testInput:
+    item_code: 
+    name: 
+    description: 
+    category: 
+    rarity: 
+    base_stats: 
+    metadata: 
+    is_stackable: 0
+    max_stack_size: 0
+    max_owned_quantity: 0
+    grid_width: 1
+    grid_height: 1
+  testItemDefUuid: 
+--- !u!1 &5574195839657187037
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8448881463889205349}
+  - component: {fileID: 8438002230962336466}
+  - component: {fileID: 5292617345916487666}
+  m_Layer: 0
+  m_Name: Battle
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8448881463889205349
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5574195839657187037}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8277413932139228352}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8438002230962336466
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5574195839657187037}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe8598ccc1b445942b788756e3147514, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SaiGame.Services.BattleSessions
+  autoLoadOnLogin: 0
+  currentSessions:
+    limit: 0
+    offset: 0
+    total: 0
+    sessions: []
+  sessionLimit: 50
+  sessionOffset: 0
+--- !u!114 &5292617345916487666
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5574195839657187037}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: db608e07204a27a448e2db9b3934afa4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SaiGame.Services.BattleScript
+  scriptName: 
+  requestBody: "{\n    \"payload\": {\n\n    }\n}"
+  jsonResponse: 
+--- !u!1 &5773730568387480150
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2869456026570005504}
+  - component: {fileID: 7419283546617730215}
+  - component: {fileID: 2302586159097302283}
+  - component: {fileID: 5293678567489229214}
+  - component: {fileID: 276369035625675369}
+  m_Layer: 0
+  m_Name: Steam
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2869456026570005504
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5773730568387480150}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8277413932139228352}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7419283546617730215
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5773730568387480150}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 13588647f29545ab9e6195fdea46fa19, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SaiGame.Services.SteamLogin
+  isBusy: 0
+  ownership:
+    steam_id: 
+    app_id: 0
+    owns_app: 0
+    permanent: 0
+    owner_steam_id: 
+  claimGame:
+    status: 
+    message_code: 
+  lastError: 
+  ticketProvider: {fileID: 5293678567489229214}
+  ticketTimeoutSeconds: 30
+  linkState: 0
+  steamId: 
+  autoCheckOnStart: 0
+  autoSignInOnCheckLinkSuccess: 0
+  autoCheckClaimOnSignInSuccess: 0
+  autoClaimGameOnCheckClaimSuccess: 0
+  accessToken: 
+  refreshToken: 
+  expiresIn: 0
+  userData:
+    id: 
+    email: 
+    username: 
+    display_name: 
+    is_active: 0
+    is_verified: 0
+    created_at: 0
+  signInTime: 0
+  requiresTwoFactor: 0
+--- !u!114 &2302586159097302283
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5773730568387480150}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 347ad581da8345e983fc74ad8293f290, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SaiGame.Services.SteamLink
+  isBusy: 0
+  ownership:
+    steam_id: 
+    app_id: 0
+    owns_app: 0
+    permanent: 0
+    owner_steam_id: 
+  claimGame:
+    status: 
+    message_code: 
+  lastError: 
+  ticketProvider: {fileID: 5293678567489229214}
+  ticketTimeoutSeconds: 30
+  steamLogin: {fileID: 7419283546617730215}
+  autoLinkOnLoginSuccess: 0
+--- !u!114 &5293678567489229214
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5773730568387480150}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e1306dd41a0c4daca79879fc897ffa2f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SaiGame.Services.SteamworksNetTicketProvider
+  initializeSteamApi: 1
+  steamworksAvailable: 0
+  steamInitialized: 0
+  steamLoggedOn: 0
+  localSteamId: 
+  personaName: 
+  initError: 
+--- !u!114 &276369035625675369
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5773730568387480150}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dba5a75f443d1a74a816e45d5d87e4f6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SaiGame.Services.SteamAchievements
+  isLoading: 0
+  statsLoaded: 0
+  achievements: []
+  lastError: 
+  steamClient: {fileID: 5293678567489229214}
+  statsTimeoutSeconds: 15
+--- !u!1 &6971719431293405431
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8277413932139228352}
+  - component: {fileID: 8686393883881292769}
+  - component: {fileID: 813458455079530658}
+  - component: {fileID: 207283731097068101}
+  - component: {fileID: 7364167267926568373}
+  - component: {fileID: 3797376410084372741}
+  - component: {fileID: 390271473075436921}
+  - component: {fileID: 27159321914394544}
+  - component: {fileID: 1993458322055049526}
+  m_Layer: 0
+  m_Name: SaiServer
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8277413932139228352
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6971719431293405431}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: -0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 750887673584618928}
+  - {fileID: 8799651983827393506}
+  - {fileID: 3667272808700333575}
+  - {fileID: 8448881463889205349}
+  - {fileID: 7691817319919259911}
+  - {fileID: 7391328292783992900}
+  - {fileID: 2869456026570005504}
+  - {fileID: 2472494069148112707}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8686393883881292769
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6971719431293405431}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0cd02fa001eb26e4fb50f22c4989cde1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SaiGame.Services.SaiServer
+  saiAuth: {fileID: 813458455079530658}
+  googleBackendLogin: {fileID: 207283731097068101}
+  steamLink: {fileID: 2302586159097302283}
+  steamLogin: {fileID: 7419283546617730215}
+  steamAchievements: {fileID: 276369035625675369}
+  gamerProgress: {fileID: 3797376410084372741}
+  mailbox: {fileID: 390271473075436921}
+  itemDefinitions: {fileID: 7353435024058604980}
+  playerItem: {fileID: 8153881721212893719}
+  playerEvent: {fileID: 27159321914394544}
+  playerContainer: {fileID: 4042283287993455742}
+  itemPreset: {fileID: 770429900078848718}
+  itemAddDeduct: {fileID: 7695481116977442798}
+  itemCrafting: {fileID: 3712696907917878105}
+  itemGenerator: {fileID: 8359460651495667961}
+  equipmentSlotManager: {fileID: 2893519870010327973}
+  shop: {fileID: 7399820738238440333}
+  chainQuest: {fileID: 4308186167237759036}
+  battlePass: {fileID: 6222148836628058343}
+  questProgressor: {fileID: 1733594213501630859}
+  questHistory: {fileID: 2399963655362431771}
+  dailyQuest: {fileID: 1892399005449690324}
+  itemMove: {fileID: 6379628580400705291}
+  itemSwap: {fileID: 6807877424875840272}
+  itemTag: {fileID: 9128749862781184251}
+  leaderboard: {fileID: 1993458322055049526}
+  battleSessions: {fileID: 8438002230962336466}
+  battleScript: {fileID: 5292617345916487666}
+  matchmaking: {fileID: 8791522988777548767}
+  matchEvents: {fileID: 8215438497452923381}
+  serverEndpoint: 1
+  domainOption: 1
+  port: 443
+  useHttps: 1
+  envOverrideServerEndpoint: 0
+  envOverrideGameId: 1
+  envOverrideCredentials: 1
+  buildEnvOverrideGameId: 1
+  gameId: 
+  requestTimeout: 30
+  serverTime: 
+  serverTimestamp: 0
+  serverTimezone: 
+  serverTimeError: 
+  showButtonsLog: 1
+  showCallbackLog: 1
+  showDebugLog: 1
+  showUrlRequest: 1
+  showJsonRequest: 1
+  showJsonResponse: 1
+--- !u!114 &813458455079530658
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6971719431293405431}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fb92c51d95c8cc142a356069c666972e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SaiGame.Services.SaiAuth
+  accessToken: 
+  refreshToken: 
+  expiresIn: 0
+  userData:
+    id: 
+    email: 
+    username: 
+    display_name: 
+    is_active: 0
+    is_verified: 0
+    created_at: 0
+  loginTime: 0
+  autoLogin: 0
+  persistTokens: 1
+  autoRefreshToken: 1
+  refreshBeforeExpireMinutes: 5
+  username: 
+  password: 
+  registerEmail: 
+  registerUsername: 
+  registerPassword: 
+--- !u!114 &207283731097068101
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6971719431293405431}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ef3a5bffa3fad0a498905dcf2a23ed5a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SaiGame.Services.GoogleBackendLogin
+  accessToken: 
+  refreshToken: 
+  expiresIn: 0
+  userData:
+    id: 
+    email: 
+    username: 
+    display_name: 
+    is_active: 0
+    is_verified: 0
+    created_at: 0
+  loginTime: 0
+  sessionId: 
+  authUrl: 
+  isLoggingIn: 0
+  maxLoginDurationSeconds: 300
+  defaultPollIntervalSeconds: 2
+--- !u!114 &7364167267926568373
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6971719431293405431}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 17ca3f5f312d449aa882a6be99642a3b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SaiGame.Services.GooglePlayAutoLogin
+--- !u!114 &3797376410084372741
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6971719431293405431}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 955393e378c76224bb83c843d7a6411f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SaiGame.Services.GamerProgress
+  autoLoadOnLogin: 0
+  currentProgress:
+    id: 
+    user_id: 
+    game_id: 
+    level: 0
+    experience: 0
+    gold: 0
+    game_data: 
+    created_at: 0
+    updated_at: 0
+    version: 0
+  isDataLoaded: 0
+  experienceDelta: 0
+  goldDelta: 0
+  gameData: '{}'
+--- !u!114 &390271473075436921
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6971719431293405431}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 758266cf2b48d774c9c79233eb6a4e91, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SaiGame.Services.Mailbox
+  autoLoadOnLogin: 0
+  currentMailBox:
+    messages: []
+    total: 0
+  messageLimit: 20
+  messageOffset: 0
+--- !u!114 &27159321914394544
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6971719431293405431}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 704b42a5b4a0a3b4b99d1606c15c7fe5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SaiGame.Services.PlayerEvent
+  sessionId: 
+  eventType: 
+  eventDataJson: "{\n  \"source\": \"game\"\n}"
+--- !u!114 &1993458322055049526
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6971719431293405431}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e6266713b40fa645aec9176b05fc4af, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SaiGame.Services.Leaderboard
+  autoLoadOnLogin: 0
+  currentBoards:
+    boards: []
+  currentTopRankings:
+    entries: []
+    limit: 0
+    total: 0
+  currentMyRank:
+    rank: 0
+    user_id: 
+    score: 0
+    metadata: 
+    season:
+      id: 
+      season_number: 0
+    updated_at: 
+  selectedBoardId: 
+  selectedBoardKey: 
+  topN: 10
+--- !u!1 &8745609914114940143
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7691817319919259911}
+  - component: {fileID: 8791522988777548767}
+  - component: {fileID: 8215438497452923381}
+  m_Layer: 0
+  m_Name: Matchmaking
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7691817319919259911
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8745609914114940143}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8277413932139228352}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8791522988777548767
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8745609914114940143}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 105dc9505fb344b69bc81161b95475fa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SaiGame.Services.Matchmaking
+  autoSyncOnGamerProgressLoaded: 0
+  currentState:
+    player_count: 0
+    team_setup: 
+    seat: 
+    game_rule: 
+    client_transport: 
+    state: 
+    version: 0
+    party:
+      party_id: 
+      leader_profile_id: 
+      mode_key: 
+      roster_revision: 0
+      state: 
+      invite_expires_at: 
+      private: 0
+      members: []
+    mode:
+      player_count: 0
+      team_setup: 
+      game_rule: 
+      client_transport: 
+      match_controller: 
+      matching_style: 
+      allow_room_code: 0
+      leave_match_leaves_party: 0
+      allow_join_in_progress: 0
+      mode_key: 
+      mode_name: 
+      rules_version: 0
+      enabled: 0
+      private_enabled: 0
+      public_enabled: 0
+      team_count: 0
+      team_size: 0
+      min_party_size: 0
+      max_party_size: 0
+      solo_fill: 0
+      min_players_to_start: 0
+      reconnect_grace_seconds: 0
+      max_wait_seconds: 0
+      regions: []
+      build_groups: []
+    ticket_id: 
+    match_id: 
+    team: 
+    poll_after_ms: 0
+    unchanged: 0
+    invites: []
+  lastInviteCode: 
+  playerCode: 
+  members: []
+--- !u!114 &8215438497452923381
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8745609914114940143}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 23df9fabfae2401f9b17d8e4207f5e55, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SaiGame.Services.MatchEvents
+  matchmaking: {fileID: 8791522988777548767}
+  eventType: game_reward
+  eventContent: winners-
+  lastEvent:
+    event_id: 
+    match_id: 
+    event_key: 
+    event_type: 
+    data: 
+    proposed_by: 
+    proposed_team: 
+    created_at: 
+    approved_by: []
