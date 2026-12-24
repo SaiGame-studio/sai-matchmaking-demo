@@ -33,3 +33,9 @@ Demo kết nối tới Sai Server bản production nên cần có mạng interne
 3. Tham khảo các script trong `Assets/_demo/Scripts`.
 
 Xem thêm [README của SDK](Assets/SaiGame/README.md).
+
+## Video
+
+[![Xem video trên YouTube](https://img.youtube.com/vi/TMaGpJL7-bs/maxresdefault.jpg)](https://www.youtube.com/watch?v=TMaGpJL7-bs)
+
+▶ Bấm vào ảnh để xem trên YouTube.
