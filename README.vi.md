@@ -6,6 +6,7 @@ Dự án Unity mẫu, hướng dẫn cách thêm tính năng ghép trận online
 
 - **Chơi thử demo:** https://play.unity.com/en/games/a900c7b5-65b1-457f-97b1-de9e96186d2f/v100dev
 - **Tải SDK:** https://github.com/SaiGame-studio/ss-unity/releases
+- **Hướng dẫn Matchmaking:** https://server.saigame.studio/tutorials/guides/matchmaking-modes
 
 ## Demo có gì
 
@@ -31,4 +32,4 @@ Demo kết nối tới Sai Server bản production nên cần có mạng interne
 2. Thêm prefab `SaiServer` vào scene và điền Game ID của bạn.
 3. Tham khảo các script trong `Assets/_demo/Scripts`.
 
-Xem thêm [README của SDK](Assets/SaiGame/README.md) và [hướng dẫn online](https://server.saigame.studio/tutorials).
+Xem thêm [README của SDK](Assets/SaiGame/README.md).

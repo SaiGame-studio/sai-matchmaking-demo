@@ -6,6 +6,7 @@ A Unity sample project that shows how to add online matchmaking to a game with t
 
 - **Play the demo:** https://play.unity.com/en/games/a900c7b5-65b1-457f-97b1-de9e96186d2f/v100dev
 - **Download the SDK:** https://github.com/SaiGame-studio/ss-unity/releases
+- **Matchmaking guide:** https://server.saigame.studio/tutorials/guides/matchmaking-modes
 
 ## What it shows
 
@@ -31,4 +32,4 @@ The demo connects to the production Sai Server, so it needs an internet connecti
 2. Add the `SaiServer` prefab to your scene and set your Game ID.
 3. Use the scripts in `Assets/_demo/Scripts` as a reference.
 
-See the [SDK README](Assets/SaiGame/README.md) and the [online tutorials](https://server.saigame.studio/tutorials) for more.
+See the [SDK README](Assets/SaiGame/README.md) for more.
