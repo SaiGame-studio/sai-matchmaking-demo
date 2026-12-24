@@ -4,8 +4,8 @@
   <ui:VisualElement name="screen" class="screen login">
     <ui:VisualElement class="login-card">
       <ui:Label text="Matchmaking test" class="login-title" />
-      <ui:Label name="server" class="login-server" />
       <ui:VisualElement name="controls">
+        <ui:TextField name="gameId" label="Game ID" class="login-game" />
         <ui:VisualElement name="signInPanel">
           <ui:TextField name="username" label="Username" />
           <ui:TextField name="password" label="Password" password="true" />

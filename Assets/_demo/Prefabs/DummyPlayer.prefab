@@ -52,6 +52,7 @@ MonoBehaviour:
   - {fileID: 7295097162533185241}
   body: {fileID: 823704806872410191}
   nameplateAnchor: {fileID: 3284651343339086203}
+  bulletMaterial: {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
 --- !u!1 &2723082682502029140
 GameObject:
   m_ObjectHideFlags: 0

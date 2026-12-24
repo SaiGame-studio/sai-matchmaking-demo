@@ -5,17 +5,20 @@ using UnityEngine.UIElements;
 
 namespace SaiGame.MatchmakingDemo
 {
-    /// <summary>Scene 0-login: password, register, 2FA, Google and saved-session sign-in against the local server.</summary>
+    /// <summary>Scene 0-login: password, register, 2FA, Google and saved-session sign-in against the production server.</summary>
     [RequireComponent(typeof(UIDocument))]
     public sealed class LoginScreen : MonoBehaviour
     {
-        [Tooltip("Must resolve to this machine or a private network. Anything else is blocked.")]
-        [SerializeField] private string localServerUrl = LocalServer.DefaultUrl;
+        [Tooltip("Filled into the Game ID field when the demo starts.")]
+        [SerializeField] private string defaultGameId = "01a2a526-aa9a-793e-b224-1696f1464e39";
+
+        /// <summary>The game last signed in to, so the field keeps it after signing out.</summary>
+        private static string lastGameId;
 
         private VisualElement signInPanel, registerPanel, twoFactorPanel, controls;
-        private TextField username, password, email, newUsername, newPassword, code;
+        private TextField gameId, username, password, email, newUsername, newPassword, code;
         private Button googleCancel, resume;
-        private Label status, server;
+        private Label status;
         private GoogleBackendLogin google;
         private bool busy;
 
@@ -23,12 +26,13 @@ namespace SaiGame.MatchmakingDemo
 
         private void Start()
         {
-            LocalServer.Configure(this.localServerUrl);
             VisualElement root = GetComponent<UIDocument>().rootVisualElement;
             this.signInPanel = root.Q("signInPanel");
             this.registerPanel = root.Q("registerPanel");
             this.twoFactorPanel = root.Q("twoFactorPanel");
             this.controls = root.Q("controls");
+            this.gameId = root.Q<TextField>("gameId");
+            this.gameId.value = string.IsNullOrEmpty(lastGameId) ? this.defaultGameId : lastGameId;
             this.username = root.Q<TextField>("username");
             this.password = root.Q<TextField>("password");
             this.email = root.Q<TextField>("email");
@@ -38,7 +42,6 @@ namespace SaiGame.MatchmakingDemo
             this.googleCancel = root.Q<Button>("googleCancel");
             this.resume = root.Q<Button>("resume");
             this.status = root.Q<Label>("status");
-            this.server = root.Q<Label>("server");
 
             root.Q<Button>("signIn").clicked += this.SignIn;
             root.Q<Button>("google").clicked += this.GoogleSignIn;
@@ -55,15 +58,15 @@ namespace SaiGame.MatchmakingDemo
 
             Ui.Show(this.googleCancel, false);
             this.ShowPanel(this.signInPanel);
-            if (!LocalServer.Enforce(out string error))
+            if (!DemoServer.Enforce(out string error))
             {
-                this.server.text = "No server";
                 this.controls.SetEnabled(false);
                 this.SetStatus(error, true);
                 return;
             }
+            DemoServer.DropForeignSession();
             DemoSession.Ensure();
-            this.server.text = $"{LocalServer.Url}\nGame {SaiServer.Instance.GameId}";
+            this.ApplyGameId();
             Ui.Show(this.resume, this.Auth.HasValidRefreshToken);
             this.google = SaiServer.Instance.GoogleBackendLogin;
             this.google.OnLoginFailure += this.HandleGoogleFailure;
@@ -82,11 +85,11 @@ namespace SaiGame.MatchmakingDemo
 
         private void CheckServer()
         {
-            this.SetStatus("Checking the local server...", false);
+            this.SetStatus("Checking the server...", false);
             SaiServer.Instance.TestConnection(ok =>
             {
                 if (this == null || this.busy) return;
-                this.SetStatus(ok ? "Local server is online." : $"Cannot reach {LocalServer.Url}. Start the local server, then sign in.", !ok);
+                this.SetStatus(ok ? "Server is online." : "Cannot reach the server. Check your internet connection.", !ok);
             });
         }
 
@@ -185,14 +188,32 @@ namespace SaiGame.MatchmakingDemo
         private bool Begin(string text)
         {
             if (this.busy) return false;
-            if (!LocalServer.Enforce(out string error))
+            if (!DemoServer.Enforce(out string error))
             {
                 this.SetStatus(error, true);
+                return false;
+            }
+            if (!this.ApplyGameId())
+            {
+                this.SetStatus("Enter a valid Game ID (a UUID).", true);
+                this.gameId.Focus();
                 return false;
             }
             this.busy = true;
             this.controls.SetEnabled(false);
             this.SetStatus(text, false);
+            return true;
+        }
+
+        /// <summary>Every later request, bots included, reads the game from SaiServer.</summary>
+        private bool ApplyGameId()
+        {
+            if (!Guid.TryParse(this.gameId.value.Trim(), out Guid id) || id == Guid.Empty) return false;
+            string text = id.ToString("D");
+            this.gameId.value = text;
+            if (SaiServer.Instance.GameId != text) DemoSession.Ensure().ForgetGame();
+            SaiServer.Instance.SetGameId(text);
+            lastGameId = text;
             return true;
         }
 

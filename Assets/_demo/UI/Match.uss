@@ -16,3 +16,4 @@
 .result { position: absolute; bottom: 48px; left: 30%; right: 30%; align-items: center; padding: 24px; border-radius: 12px; }
 .result-title { font-size: 34px; -unity-font-definition: url("project://database/Assets/_demo/UI/Fonts/BeVietnamPro-SemiBold%20SDF.asset"); margin-bottom: 8px; }
 .result-text { white-space: normal; -unity-text-align: middle-center; margin-bottom: 14px; }
+.bot-status { margin-bottom: 10px; }

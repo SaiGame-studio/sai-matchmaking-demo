@@ -2,7 +2,7 @@ using System;
 
 namespace SaiGame.MatchmakingDemo
 {
-    public enum DemoLogKind { Info, Ok, Error, Match }
+    public enum DemoLogKind { Info, Ok, Warn, Error, Match }
 
     public sealed class DemoLogEntry
     {
@@ -10,8 +10,12 @@ namespace SaiGame.MatchmakingDemo
         public readonly DemoLogKind Kind;
         public readonly string Text;
 
-        public DemoLogEntry(DemoLogKind kind, string text)
+        /// <summary>Belongs to 3-match; the lobby log leaves it out.</summary>
+        public readonly bool InMatch;
+
+        public DemoLogEntry(DemoLogKind kind, string text, bool inMatch)
         {
+            this.InMatch = inMatch;
             this.Kind = kind;
             this.Text = text;
         }

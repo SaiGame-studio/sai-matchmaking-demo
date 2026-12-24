@@ -8,8 +8,9 @@ using UnityEngine;
 namespace SaiGame.MatchmakingDemo
 {
     /// <summary>
-    /// Runs the matchmaking API against the local server and checks both what must work and what
-    /// must be refused. The solo suite needs only the signed-in player; the bot suite needs bots.
+    /// Runs the matchmaking API against the production server and checks both what must work and what
+    /// must be refused. The lobby runs the solo and bot suites; the bot suite ends by starting a match.
+    /// 3-match runs the match suite on the match that is open.
     /// </summary>
     public sealed class MatchmakingTestRunner
     {
@@ -47,24 +48,25 @@ namespace SaiGame.MatchmakingDemo
             this.build = build;
         }
 
-        public void RunSolo() => this.Run(this.Solo());
-        public void RunBots() => this.Run(this.WithBots());
+        public void RunSolo() => this.Run(this.Wrap(this.Solo(), false));
+        public void RunBots() => this.Run(this.Wrap(this.WithBots(), true));
+        public void RunMatch() => this.Run(this.WrapMatch());
 
         private void Run(IEnumerator suite)
         {
             if (this.Running) return;
-            this.routine = this.session.StartCoroutine(this.Wrap(suite));
+            this.routine = this.session.StartCoroutine(suite);
         }
 
         public void Stop()
         {
             if (!this.Running) return;
             this.session.StopCoroutine(this.routine);
-            this.Restore();
+            this.Restore(false);
             this.Add(TestOutcome.Skip, "Stopped", "Leave the party, pool or match by hand if one is still open.");
         }
 
-        private IEnumerator Wrap(IEnumerator suite)
+        private void Begin()
         {
             this.Results.Clear();
             this.Running = true;
@@ -76,6 +78,12 @@ namespace SaiGame.MatchmakingDemo
                 bot.AutoReady = bot.AutoAccept = false;
             }
             this.mm.StartSync();
+        }
+
+        private IEnumerator Wrap(IEnumerator suite, bool endsInMatch)
+        {
+            this.Begin();
+            bool keepMatch = false;
             yield return this.Call(done => this.mm.Sync(_ => done(null), done));
             if (this.callError != null) this.Add(TestOutcome.Fail, "Sync", ApiError.Short(this.callError));
             else if (this.HasParty || this.HasTicket || this.HasMatch)
@@ -83,15 +91,29 @@ namespace SaiGame.MatchmakingDemo
             else
             {
                 yield return suite;
-                yield return this.CleanUp();
+                keepMatch = endsInMatch && this.HasMatch && this.State.state == "in_progress";
+                if (!keepMatch) yield return this.CleanUp();
             }
-            this.Restore();
+            this.Report();
+            this.Restore(keepMatch);
+        }
+
+        private IEnumerator WrapMatch()
+        {
+            this.Begin();
+            yield return this.Match();
+            this.Report();
+            this.Restore(true);
+        }
+
+        private void Report()
+        {
             int failed = this.Results.Count(r => r.Outcome == TestOutcome.Fail);
             this.session.Write(failed == 0 ? DemoLogKind.Ok : DemoLogKind.Error,
                 $"Test suite done: {this.Results.Count(r => r.Outcome == TestOutcome.Pass)} passed, {failed} failed, {this.Results.Count(r => r.Outcome == TestOutcome.Skip)} skipped");
         }
 
-        private void Restore()
+        private void Restore(bool keepMatch)
         {
             this.Running = false;
             (this.session.AutoEnterMatch, this.session.AutoFinish, this.session.BotsAttack) = this.savedOptions;
@@ -101,7 +123,7 @@ namespace SaiGame.MatchmakingDemo
                 pair.Key.Silent = false;
             }
             this.savedBots.Clear();
-            if (this.session.Match != null) this.session.DismissedMatchId = this.session.Match.MatchId;
+            if (!keepMatch && this.session.Match != null) this.session.DismissedMatchId = this.session.Match.MatchId;
             this.Changed?.Invoke();
         }
 
@@ -280,7 +302,7 @@ namespace SaiGame.MatchmakingDemo
                 yield return this.Ok("The bot joins again", done => bot.JoinRoom(roomId, null, done));
             }
 
-            this.Group("Match");
+            this.Group("Start");
             List<BotClient> players = bots.Take(Mathf.Max(1, this.mode.player_count - 1)).ToList();
             if (players.Count + 1 < this.mode.min_players_to_start)
             {
@@ -302,7 +324,7 @@ namespace SaiGame.MatchmakingDemo
             }
             yield return this.Call(done => this.mm.Sync(_ => done(null), done));
             yield return this.Ok("The leader starts the match", done => this.mm.StartRoom(_ => done(null), done));
-            yield return this.PlayMatch(players);
+            yield return this.EnterMatch(players);
         }
 
         private IEnumerator BotPool(List<BotClient> bots)
@@ -323,49 +345,87 @@ namespace SaiGame.MatchmakingDemo
             yield return this.Ok("The player queues", done => this.mm.QuickPlay(this.mode.mode_key, this.region, this.build, _ => done(null), done));
             foreach (BotClient bot in players)
                 yield return this.Ok($"{bot.Username} queues", done => bot.QuickPlay(this.mode.mode_key, this.region, this.build, done));
-            yield return this.PlayMatch(players);
+            yield return this.EnterMatch(players);
         }
 
-        private IEnumerator PlayMatch(List<BotClient> players)
+        private IEnumerator EnterMatch(List<BotClient> players)
         {
-            yield return this.Eventually("The player is in the match", () => this.State?.state == "in_progress" && this.HasMatch, 60f);
+            yield return this.Eventually("The player gets a match", () => this.State?.state == "in_progress" && this.HasMatch, 60f);
+            string matchId = this.State?.match_id;
+            // A pool that may start below its full size can pair the first players before the rest have queued.
+            bool canSplit = !this.IsRoom && this.mode.min_players_to_start < players.Count + 1;
+            bool Together() => this.HasMatch && players.All(p => p.State?.match_id == matchId);
+            float start = Time.realtimeSinceStartup;
+            while (!Together() && Time.realtimeSinceStartup - start < (canSplit ? 15f : 60f)) yield return new WaitForSecondsRealtime(0.2f);
+            if (Together() || !canSplit)
+            {
+                this.Check("The bots get the same match", Together(), $"{Time.realtimeSinceStartup - start:0.0} s");
+                yield break;
+            }
+            List<BotClient> others = players.Where(p => p.State?.match_id != matchId).ToList();
+            this.Add(TestOutcome.Skip, "The bots get the same match", $"This mode starts from {this.mode.min_players_to_start} players and the server paired early. Elsewhere: " +
+                string.Join(", ", others.Select(p => $"{p.Username} ({(p.HasMatch ? "another match" : p.HasTicket ? "still in the pool" : p.State?.state)})")));
+            foreach (BotClient other in others.Where(p => p.HasTicket)) yield return this.Call(done => other.CancelSearch(done));
+        }
+
+        // ── Match suite ─────────────────────────────────────────────────────────
+
+        private IEnumerator Match()
+        {
             MatchSimulation match = this.session.Match;
-            if (match == null || !this.HasMatch) yield break;
-            BotClient bot = players[0];
-            yield return this.Eventually("The bots are in the same match", () => players.All(p => p.State?.match_id == match.MatchId), 60f);
+            if (match == null || match.IsClosed || this.State?.match_id != match.MatchId)
+            {
+                this.Add(TestOutcome.Fail, "Match", "There is no open match.");
+                yield break;
+            }
+            List<BotClient> players = this.session.Bots.Where(b => b.Online && b.State?.match_id == match.MatchId).ToList();
+            BotClient bot = players.FirstOrDefault(b => match.Find(b.State.seat)?.IsAlive == true);
+            this.Group("Seat and actions");
             this.Check("The player has a seat", !string.IsNullOrEmpty(this.State.seat), $"seat {this.State.seat}, team {Ui.Dash(this.State.team)}");
             if (this.State.client_transport != Matchmaking.HttpTransport)
             {
                 this.Add(TestOutcome.Skip, "Action log", $"Transport is {this.State.client_transport}, not http.");
                 yield break;
             }
-            string target = bot.State.seat;
-            yield return this.Ok("Add an action to the log", done => MatchCommands.Append(this.Submit, match, MatchSimulation.HitAction, target, done));
-            this.Check("The hit is replayed from the log", match.Find(target)?.Hp < SeatState.MaxHp);
+            string target = bot?.State.seat ?? "";
+            int hpBefore = match.Find(target)?.Hp ?? 0;
+            long seqBefore = match.LastSeq;
+            yield return this.Ok("Add an action to the log", done => MatchCommands.Append(this.Submit, match, bot != null ? MatchSimulation.HitAction : "test", target, done));
+            this.Check("The action comes back in the log", match.LastSeq > seqBefore);
+            if (bot != null && match.Find(match.MySeat)?.IsAlive == true && !match.IsOver)
+                this.Check("The hit is replayed from the log", match.Find(target).Hp < hpBefore);
             yield return this.Refused("Reuse an old sequence number", done => this.Submit(new MatchActionRequest
             {
-                match_id = match.MatchId, command = "append", action = MatchSimulation.HitAction, public_data = target,
+                match_id = match.MatchId, command = "append", action = "test", public_data = "",
                 seq = 1, request_id = MatchmakingRequestId.New()
             }, _ => done(null), done));
 
+            this.Group("Events");
             MatchEventResponse stored = null;
             yield return this.Ok("Send a match event", done => SaiServer.Instance.MatchEvents.SubmitEvent("test", "demo test event", e => { stored = e; done(null); }, done));
             this.Check("The event lists this seat", stored?.approved_by != null && stored.approved_by.Contains(this.State.seat));
             yield return this.Refused("Send an event with a bad type", done => SaiServer.Instance.MatchEvents.SubmitEvent("Bad Type!", "x", _ => done(null), done));
-            yield return this.Refused("Start a new party during the match", done => this.mm.CreateParty(this.mode.mode_key, _ => done(null), done));
+
+            this.Group("Lobby calls during a match");
+            yield return this.Refused("Start a new party", done => this.mm.CreateParty(this.mode.mode_key, _ => done(null), done));
 
             this.Group("Disconnect (about 30 seconds)");
-            bot.Silent = true;
-            yield return this.Eventually("A silent bot is marked disconnected", () => match.Find(target)?.Disconnected == true, 60f);
-            bot.Silent = false;
-            yield return this.Eventually("The bot reconnects", () => match.Find(target)?.Disconnected == false && match.Find(target)?.Left == false, 20f);
+            if (bot == null) this.Add(TestOutcome.Skip, "A silent bot is marked disconnected", "No bot plays in this match.");
+            else
+            {
+                bot.Silent = true;
+                yield return this.Eventually("A silent bot is marked disconnected", () => match.Find(target)?.Disconnected == true, 60f);
+                bot.Silent = false;
+                yield return this.Eventually("The bot reconnects", () => match.Find(target)?.Disconnected == false && match.Find(target)?.Left == false, 20f);
+            }
 
             this.Group("End of the match");
             yield return this.Ok("The player votes to finish", done => MatchCommands.Finish(this.Submit, match, done));
-            this.Check("The match waits for the other seats", !match.IsClosed && match.FinishSeats.Contains(this.State.seat), "confirmed: " + string.Join(", ", match.FinishSeats));
+            if (players.Count > 0)
+                this.Check("The match waits for the other seats", !match.IsClosed && match.FinishSeats.Contains(match.MySeat), "confirmed: " + string.Join(", ", match.FinishSeats));
             foreach (BotClient other in players)
                 yield return this.Ok($"{other.Username} votes to finish", done => other.Finish(done));
-            yield return this.Eventually("The match is closed for everyone", () => this.State?.match_id != match.MatchId || this.State.state != "in_progress", 30f);
+            yield return this.Eventually("The match is closed", () => this.State?.match_id != match.MatchId || this.State.state != "in_progress", 30f);
         }
 
         private void Submit(MatchActionRequest request, Action<MatchActionLogResponse> onSuccess, Action<string> onError) =>

@@ -19,6 +19,7 @@
 .wrap { white-space: normal; }
 .muted { color: var(--muted); }
 .strong { -unity-font-definition: url("project://database/Assets/_demo/UI/Fonts/BeVietnamPro-SemiBold%20SDF.asset"); }
+.warning { flex-grow: 1; flex-shrink: 1; flex-basis: 0; white-space: normal; padding: 10px 12px; margin: 0 0 6px 0; border-width: 1px; border-radius: 6px; border-color: var(--warn); background-color: #2e2818; color: var(--warn); }
 .text-error { color: var(--bad); }
 .unity-label { padding: 0; margin: 0 6px 0 0; }
 .ellipsis { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -33,6 +34,7 @@
 .wrap-row > .btn-small { margin-bottom: 6px; }
 .btn-primary { background-color: var(--accent); border-color: var(--accent); }
 .btn-primary:hover { background-color: var(--accent-hover); }
+.btn-primary:disabled { background-color: var(--raised); border-color: var(--line); }
 .btn-danger { color: var(--bad); }
 .btn-wide { height: 42px; margin: 0 0 10px 0; }
 
@@ -61,6 +63,7 @@
 
 .log-line { white-space: normal; font-size: 13px; margin-bottom: 5px; color: var(--muted); }
 .log-ok { color: var(--ok); }
+.log-warn { color: var(--warn); }
 .log-error { color: var(--bad); }
 .log-match { color: #8ab9ff; }
 
@@ -71,3 +74,10 @@
 .unity-scroller--vertical .unity-base-slider__dragger { width: 8px; left: 1px; border-width: 0; border-radius: 4px; background-color: #45516a; }
 .unity-toggle__checkmark { width: 20px; height: 20px; border-width: 1px; border-radius: 4px; border-color: #5a6880; background-color: #11151b; -unity-background-image-tint-color: #ffffff; }
 .unity-toggle:checked .unity-toggle__checkmark { background-color: var(--accent); border-color: var(--accent); }
+
+.panel-fill { flex-grow: 1; flex-basis: 0; }
+.fill { flex-grow: 1; flex-basis: 0; }
+.bot { padding: 12px; margin: 0 6px 8px 0; border-radius: 6px; background-color: #151a22; }
+.group { font-size: 15px; -unity-font-definition: url("project://database/Assets/_demo/UI/Fonts/BeVietnamPro-SemiBold%20SDF.asset"); margin: 12px 0 8px 0; }
+#testList .row { align-items: flex-start; }
+#testList .tag { width: 48px; -unity-text-align: middle-center; margin-right: 10px; }
