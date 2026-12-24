@@ -33,3 +33,9 @@ The demo connects to the production Sai Server, so it needs an internet connecti
 3. Use the scripts in `Assets/_demo/Scripts` as a reference.
 
 See the [SDK README](Assets/SaiGame/README.md) for more.
+
+## Video
+
+[![Watch the video on YouTube](https://img.youtube.com/vi/TMaGpJL7-bs/maxresdefault.jpg)](https://www.youtube.com/watch?v=TMaGpJL7-bs)
+
+▶ Click the image to watch on YouTube.
