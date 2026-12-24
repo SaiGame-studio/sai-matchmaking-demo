@@ -46,6 +46,10 @@ namespace SaiGame.MatchmakingDemo
         public bool IsEnding => this.IsOver || this.FinishSeats.Length > 0;
 
         public event Action Changed;
+        /// <summary>Shooter and target of a new hit. Silent for the old log a client replays when it opens or rejoins a match.</summary>
+        public event Action<SeatState, SeatState> HitLanded;
+
+        private bool caughtUp;
 
         public MatchSimulation(string matchId, string mySeat, string myTeam, string teamSetup, int playerCount)
         {
@@ -81,7 +85,11 @@ namespace SaiGame.MatchmakingDemo
             foreach (SeatState seat in this.Seats)
                 seat.Disconnected = page.disconnected_seats != null && Array.IndexOf(page.disconnected_seats, seat.Seat) >= 0;
             // Judge only once the whole log is replayed, or a rejoining client could decide too early.
-            if (!page.has_more) this.Judge();
+            if (!page.has_more)
+            {
+                this.Judge();
+                this.caughtUp = true;
+            }
             this.Changed?.Invoke();
         }
 
@@ -100,6 +108,7 @@ namespace SaiGame.MatchmakingDemo
             SeatState target = this.Find(action.public_data);
             if (target == null || target == actor || !target.IsAlive) return;
             target.Hp = Math.Max(0, target.Hp - HitDamage);
+            if (this.caughtUp) this.HitLanded?.Invoke(actor, target);
             if (target.Hp > 0) return;
             target.KilledBy = actor.Seat;
             this.Kills.Add($"{actor.Seat} kill {target.Seat}");

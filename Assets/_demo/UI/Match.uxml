@@ -19,7 +19,6 @@
         <ui:VisualElement class="row wrap-row">
           <ui:Button name="finish" text="Vote finish" class="btn btn-small" />
           <ui:Button name="connection" text="Simulate disconnect" class="btn btn-small" />
-          <ui:Button name="lobby" text="Lobby, keep seat" class="btn btn-small" />
           <ui:Button name="leave" text="Leave match" class="btn btn-small btn-danger" />
         </ui:VisualElement>
         <ui:Label text="Send a match event" class="sub-title" />
@@ -29,8 +28,33 @@
       </ui:VisualElement>
     </ui:VisualElement>
     <ui:VisualElement class="card match-panel match-right">
-      <ui:Label text="Log" class="card-title" />
-      <ui:ScrollView name="log" class="grow" />
+      <ui:VisualElement class="tabs">
+        <ui:Button name="tabLog" text="Log" class="tab" />
+        <ui:Button name="tabBots" text="Bots" class="tab" />
+        <ui:Button name="tabTests" text="Match tests" class="tab" />
+      </ui:VisualElement>
+      <ui:VisualElement name="logPanel" class="panel-fill">
+        <ui:ScrollView name="log" class="fill" />
+      </ui:VisualElement>
+      <ui:VisualElement name="botPanel" class="panel-fill">
+        <ui:TextField name="botName" label="Username" />
+        <ui:TextField name="botPassword" label="Password" password="true" />
+        <ui:VisualElement class="row wrap-row">
+          <ui:Button name="addBot" text="Add bot to match" class="btn btn-primary" />
+          <ui:Button name="addSavedBots" text="Add saved test bots" class="btn" />
+        </ui:VisualElement>
+        <ui:Label name="botStatus" text="The server decides if this mode takes players in a running match." class="muted wrap bot-status" />
+        <ui:ScrollView name="botList" class="fill" />
+      </ui:VisualElement>
+      <ui:VisualElement name="testPanel" class="panel-fill">
+        <ui:Label text="Tests this match and ends it by voting to finish. Takes about a minute with bots." class="muted wrap" />
+        <ui:VisualElement class="row wrap-row">
+          <ui:Button name="runTests" text="Run match tests" class="btn btn-primary" />
+          <ui:Button name="stopTests" text="Stop" class="btn btn-danger" />
+        </ui:VisualElement>
+        <ui:Label name="testStatus" class="strong wrap" />
+        <ui:ScrollView name="testList" class="fill" />
+      </ui:VisualElement>
     </ui:VisualElement>
     <ui:VisualElement name="resultPanel" class="result match-panel hidden">
       <ui:Label name="resultTitle" class="result-title" />

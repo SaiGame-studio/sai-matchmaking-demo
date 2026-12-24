@@ -5,9 +5,10 @@
     <ui:VisualElement class="header">
       <ui:Label text="Matchmaking lobby" class="header-title" />
       <ui:Label name="player" class="strong" />
+      <ui:Label name="partyPill" class="pill" />
       <ui:Label name="profile" class="muted" />
       <ui:Button name="copyProfile" text="Copy ID" class="btn btn-small" />
-      <ui:Label name="server" class="muted grow" />
+      <ui:VisualElement class="grow" />
       <ui:Label name="syncAge" />
       <ui:Button name="autoSync" text="Stop sync" class="btn btn-small" />
       <ui:Button name="syncOnce" text="Sync once" class="btn btn-small" />
@@ -21,18 +22,7 @@
           <ui:VisualElement class="row"><ui:Label text="Version" class="key" /><ui:Label name="versionValue" /></ui:VisualElement>
           <ui:VisualElement class="row"><ui:Label text="Party" class="key" /><ui:Label name="partyValue" /></ui:VisualElement>
           <ui:VisualElement class="row"><ui:Label text="Ticket" class="key" /><ui:Label name="ticketValue" /></ui:VisualElement>
-          <ui:VisualElement class="row"><ui:Label text="Match" class="key" /><ui:Label name="matchValue" /></ui:VisualElement>
-          <ui:VisualElement class="row"><ui:Label text="Seat / team" class="key" /><ui:Label name="seatValue" /></ui:VisualElement>
           <ui:Label name="syncStatus" class="muted wrap" />
-        </ui:VisualElement>
-        <ui:VisualElement class="card">
-          <ui:Label text="Match" class="card-title" />
-          <ui:Toggle name="autoEnter" text="Open the match scene when a match starts" />
-          <ui:VisualElement class="row wrap-row">
-            <ui:Button name="enterMatch" text="Enter match" class="btn btn-primary" />
-            <ui:Button name="finishMatch" text="Vote finish" class="btn" />
-            <ui:Button name="leaveMatch" text="Leave match" class="btn btn-danger" />
-          </ui:VisualElement>
         </ui:VisualElement>
         <ui:VisualElement class="card">
           <ui:Label text="My player code" class="card-title" />
@@ -52,6 +42,7 @@
         <ui:VisualElement class="card">
           <ui:VisualElement class="row">
             <ui:Label text="Mode" class="card-title grow" />
+            <ui:Button name="createMode" text="Create mode" tooltip="Opens this game's matchmaking page on Sai Server" class="btn btn-small btn-primary" />
             <ui:Button name="loadModes" text="Load modes" class="btn btn-small" />
           </ui:VisualElement>
           <ui:VisualElement name="modeList" class="row wrap-row" />
@@ -87,7 +78,14 @@
           </ui:VisualElement>
         </ui:VisualElement>
         <ui:VisualElement class="card">
-          <ui:Label name="partyTitle" text="Members" class="card-title" />
+          <ui:VisualElement name="partyBanner" class="party-banner">
+            <ui:Label name="partyTitle" class="party-title" />
+            <ui:VisualElement name="partyIdRow" class="row hidden">
+              <ui:Label name="partyId" />
+              <ui:Button name="copyPartyId" text="Copy" class="btn btn-small" />
+            </ui:VisualElement>
+            <ui:Label name="partyHint" class="wrap" />
+          </ui:VisualElement>
           <ui:VisualElement name="memberList" />
           <ui:VisualElement class="row wrap-row">
             <ui:Button name="ready" text="Ready" class="btn btn-primary" />
@@ -137,7 +135,7 @@
           <ui:ScrollView name="botList" class="fill" />
         </ui:VisualElement>
         <ui:VisualElement name="testPanel" class="panel-fill">
-          <ui:Label text="Tests the selected mode. Leave any party, pool or match first." class="muted wrap" />
+          <ui:Label text="Tests the selected mode. Leave any party or pool first. The bot tests end by starting a match, which goes on in the match scene." class="muted wrap" />
           <ui:VisualElement class="row wrap-row">
             <ui:Button name="runSolo" text="Run solo tests" class="btn btn-primary" />
             <ui:Button name="runBots" text="Run tests with bots" class="btn btn-primary" />

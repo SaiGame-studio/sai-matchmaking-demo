@@ -22,7 +22,7 @@ namespace SaiGame.MatchmakingDemo
             int status = Status(error);
             Match code = Code.Match(error);
             Match message = Message.Match(error);
-            if (status == 0) return $"Cannot reach {LocalServer.Url}. Is the local server running?";
+            if (status == 0) return "Cannot reach the server. Check your internet connection.";
             if (code.Success || message.Success)
             {
                 string text = code.Success ? code.Groups[1].Value : "";

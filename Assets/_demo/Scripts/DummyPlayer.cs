@@ -7,6 +7,8 @@ namespace SaiGame.MatchmakingDemo
     {
         private const float FlashSeconds = 0.18f;
         private const float FallSpeed = 6f;
+        private const float ChestHeight = 1.2f;
+        private const float BodyRadius = 0.45f;
 
         private static readonly Color[] SeatColors =
         {
@@ -18,13 +20,20 @@ namespace SaiGame.MatchmakingDemo
         [SerializeField] private Renderer[] renderers;
         [SerializeField] private Transform body;
         [SerializeField] private Transform nameplateAnchor;
+        [SerializeField] private Material bulletMaterial;
 
         private int lastHp = SeatState.MaxHp;
         private float flashUntil;
         private Color color;
+        private int incoming;
 
         public SeatState State { get; private set; }
         public Vector3 NameplatePosition => this.nameplateAnchor.position;
+        /// <summary>HP as the viewer has seen it: bullets still in the air have not hurt yet.</summary>
+        public int ShownHp => Mathf.Min(SeatState.MaxHp, this.State.Hp + this.incoming * MatchSimulation.HitDamage);
+        public bool ShownAlive => !this.State.Left && this.ShownHp > 0;
+
+        private Vector3 Chest => this.transform.position + Vector3.up * ChestHeight;
 
         public void Setup(SeatState state)
         {
@@ -34,14 +43,26 @@ namespace SaiGame.MatchmakingDemo
             this.name = "Player " + state.Seat;
         }
 
+        /// <summary>Shoots at target, which takes the damage on screen when the bullet arrives.</summary>
+        public void ShootAt(DummyPlayer target, float delay, System.Action onLanded)
+        {
+            target.incoming++;
+            Vector3 edge = (target.Chest - this.Chest).normalized * BodyRadius;
+            Bullet.Fire(this.Chest + edge, target.Chest - edge, this.color, this.bulletMaterial, delay, () =>
+            {
+                if (target != null) target.incoming--;
+                onLanded?.Invoke();
+            });
+        }
+
         private void Update()
         {
             if (this.State == null) return;
-            if (this.State.Hp < this.lastHp) this.flashUntil = Time.time + FlashSeconds;
-            this.lastHp = this.State.Hp;
-            Color shown = !this.State.IsAlive ? Gone : Time.time < this.flashUntil ? Color.white : this.State.Disconnected ? Color.Lerp(this.color, Gone, 0.6f) : this.color;
+            if (this.ShownHp < this.lastHp) this.flashUntil = Time.time + FlashSeconds;
+            this.lastHp = this.ShownHp;
+            Color shown = !this.ShownAlive ? Gone : Time.time < this.flashUntil ? Color.white : this.State.Disconnected ? Color.Lerp(this.color, Gone, 0.6f) : this.color;
             foreach (Renderer part in this.renderers) part.material.color = shown;
-            Quaternion pose = this.State.IsAlive ? Quaternion.identity : Quaternion.Euler(-90f, 0f, 0f);
+            Quaternion pose = this.ShownAlive ? Quaternion.identity : Quaternion.Euler(-90f, 0f, 0f);
             this.body.localRotation = Quaternion.Slerp(this.body.localRotation, pose, Time.deltaTime * FallSpeed);
         }
     }

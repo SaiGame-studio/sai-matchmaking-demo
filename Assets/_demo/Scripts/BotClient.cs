@@ -17,6 +17,7 @@ namespace SaiGame.MatchmakingDemo
     {
         private const int MinPollMs = 1000;
         private const int MaxPollMs = 10000;
+        private const float AloneSeconds = 20f;
 
         [Serializable] private class RefreshBody { public string refresh_token; }
 
@@ -28,6 +29,7 @@ namespace SaiGame.MatchmakingDemo
         private bool refreshing;
         private bool commandBusy;
         private float nextAttackAt;
+        private float aloneSince = -1f;
         private readonly HashSet<string> attempted = new HashSet<string>();
         private Coroutine loop;
 
@@ -47,6 +49,8 @@ namespace SaiGame.MatchmakingDemo
         public bool HasParty => !string.IsNullOrEmpty(this.State?.party?.party_id);
         public bool HasTicket => !string.IsNullOrEmpty(this.State?.ticket_id);
         public bool HasMatch => !string.IsNullOrEmpty(this.State?.match_id);
+
+        public bool IsIdle => this.Online && this.State != null && !this.HasParty && !this.HasTicket && !this.HasMatch;
 
         public BotClient(DemoSession host, string username)
         {
@@ -213,10 +217,11 @@ namespace SaiGame.MatchmakingDemo
         {
             MatchSimulation match = this.Match;
             if (match == null || match.IsClosed) return;
+            this.LeaveWhenAlone(match);
             if (!match.JoinSent && !match.IsEnding)
             {
                 match.JoinSent = true;
-                MatchCommands.Append(this.SubmitAction, match, MatchSimulation.JoinAction, this.Username, error => this.host.WriteResult($"[{this.Username}] join action", error));
+                MatchCommands.Append(this.SubmitAction, match, MatchSimulation.JoinAction, this.Username, error => this.host.WriteResult($"[{this.Username}] join action", error, true));
             }
             this.host.ReportMatch(match, this.SubmitEvent);
             if (match.IsEnding)
@@ -236,8 +241,20 @@ namespace SaiGame.MatchmakingDemo
             MatchCommands.Append(this.SubmitAction, match, MatchSimulation.HitAction, target, error =>
             {
                 this.commandBusy = false;
-                if (error != null) this.host.WriteResult($"[{this.Username}] hit {target}", error);
+                if (error != null) this.host.WriteResult($"[{this.Username}] hit {target}", error, true);
             });
+        }
+
+        /// <summary>
+        /// Bots are controlled from 3-match, so once the player is no longer in the match nobody could
+        /// end it for them. The wait covers the time until the player's own sync finds the match.
+        /// </summary>
+        private void LeaveWhenAlone(MatchSimulation match)
+        {
+            if (this.host.PlayerIsIn(match.MatchId)) this.aloneSince = -1f;
+            else if (this.aloneSince < 0f) this.aloneSince = Time.realtimeSinceStartup;
+            else if (Time.realtimeSinceStartup - this.aloneSince > AloneSeconds && this.attempted.Add("leave" + match.MatchId))
+                this.LeaveMatch(error => this.host.WriteResult($"[{this.Username}] leaves the match without the player", error, true));
         }
 
         public void Finish(Action<string> done)
@@ -252,7 +269,7 @@ namespace SaiGame.MatchmakingDemo
             MatchCommands.Finish(this.SubmitAction, match, error =>
             {
                 match.FinishSending = false;
-                this.host.WriteResult($"[{this.Username}] finish vote", error);
+                this.host.WriteResult($"[{this.Username}] finish vote", error, true);
                 this.Sync(null);
                 done?.Invoke(error);
             });
@@ -293,6 +310,17 @@ namespace SaiGame.MatchmakingDemo
                 ? JsonUtility.ToJson(new JoinPartyRequest { request_id = request.request_id, invite_code = request.invite_code })
                 : JsonUtility.ToJson(request);
             this.Send("POST", "/parties/join", body, _ => this.Sync(done), error => done?.Invoke(error));
+        }
+
+        /// <summary>
+        /// Asks for a seat in a running match: through its room, or through the pool for a pool mode.
+        /// Whether the mode allows joining in progress is left to the server.
+        /// </summary>
+        public void JoinRunningMatch(MatchmakingSyncResponse match, string roomCode, Action<string> done)
+        {
+            MatchmakingMode mode = match.mode;
+            if (mode?.matching_style == "room") this.JoinRoom(match.party?.party_id, roomCode, done);
+            else this.QuickPlay(mode?.mode_key ?? match.party?.mode_key, mode?.regions?.FirstOrDefault() ?? "", mode?.build_groups?.FirstOrDefault() ?? "", done);
         }
 
         public void CreateParty(string modeKey, Action<string> done) =>
@@ -352,7 +380,8 @@ namespace SaiGame.MatchmakingDemo
         {
             if (path != "/sync")
             {
-                this.host.Write(DemoLogKind.Error, $"[{this.Username}] {method} {path}: {ApiError.Short(error)}");
+                // A caller with a callback reports the error itself.
+                if (done == null) this.host.Write(DemoLogKind.Error, $"[{this.Username}] {method} {path}: {ApiError.Short(error)}");
                 this.Sync(null);
             }
             done?.Invoke(error);
@@ -366,12 +395,12 @@ namespace SaiGame.MatchmakingDemo
 
         private IEnumerator SendCoroutine(string method, string endpoint, string body, Action<string> onSuccess, Action<string> onError)
         {
-            if (!LocalServer.Enforce(out string blocked))
+            if (!DemoServer.Enforce(out string blocked))
             {
                 onError?.Invoke(blocked);
                 yield break;
             }
-            using var request = new UnityWebRequest(LocalServer.Url + endpoint, method) { downloadHandler = new DownloadHandlerBuffer(), timeout = 15 };
+            using var request = new UnityWebRequest(DemoServer.Url + endpoint, method) { downloadHandler = new DownloadHandlerBuffer(), timeout = 15 };
             request.SetRequestHeader(SaiServer.CLIENT_VERSION_HEADER, $"{SaiServer.CLIENT_NAME}/{SaiServer.PACKAGE_VERSION}");
             request.SetRequestHeader(SaiServer.CLIENT_ID_HEADER, SaiServer.Instance.GameId);
             if (this.accessToken.Length > 0) request.SetRequestHeader("Authorization", "Bearer " + this.accessToken);
